@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한양IDEA센터 서울·ERICA 자율전공학부 신입생의 학습경험 발표 공유 | RSVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&amp;family=Noto+Sans+KR:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #1D2475;
+    --navy-deep: #12153F;
+    --gold: #A98545;
+    --gold-soft: #E4D4B0;
+    --paper: #FAF9F5;
+    --ink: #24262E;
+    --ink-soft: #6B6D76;
+    --line: #DCD5C6;
+    --danger: #B23A2F;
+    --ok: #2F6E4E;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{ max-width:640px; margin:0 auto; padding:0 20px 80px; }
+
+  /* Header */
+  header{
+    background: linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F4F0E6;
+    padding:56px 28px 46px;
+    text-align:center;
+    margin: 0 -20px;
+  }
+  .eyebrow{ letter-spacing:4px; font-size:11px; color:var(--gold-soft); font-weight:600; margin-bottom:16px; }
+  header h1{
+    font-family:'Noto Serif KR', serif;
+    font-size:24px; line-height:1.5; margin:0; font-weight:700; color:#fff;
+  }
+  header .en{ margin:10px 0 0; font-size:12.5px; font-style:italic; color:#B9BEE0; }
+  .rule{ width:44px; height:2px; background:var(--gold); margin:22px auto 0; }
+
+  /* Summary card */
+  .summary{
+    background:#fff;
+    border:1px solid var(--line);
+    margin-top:-28px;
+    position:relative;
+    padding:24px 26px;
+    box-shadow: 0 8px 24px rgba(18,21,63,0.08);
+  }
+  .summary-row{ display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); }
+  .summary-row:last-child{ border-bottom:none; }
+  .summary-label{ width:70px; flex-shrink:0; font-size:12px; font-weight:600; color:var(--gold); }
+  .summary-label .en{ display:block; font-size:10px; font-style:italic; font-weight:400; color:#B7A87A; margin-top:1px;}
+  .summary-value{ font-size:14px; color:var(--ink); }
+  .summary-value .en{ display:block; font-size:12px; color:var(--ink-soft); font-style:italic; margin-top:2px; }
+
+  /* Section titles */
+  .section-title{
+    font-family:'Noto Serif KR', serif;
+    font-size:16px; color:var(--navy); font-weight:700;
+    border-bottom:2px solid var(--navy);
+    padding-bottom:8px;
+    margin:38px 0 18px;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .section-title .en{ font-family:'Noto Sans KR',sans-serif; font-size:11px; color:var(--gold); font-weight:500; font-style:italic; }
+
+  /* Audience note */
+  .audience{ display:flex; gap:10px; margin-bottom:14px; }
+  .dot{ width:6px; height:6px; border-radius:50%; background:var(--navy); margin-top:7px; flex-shrink:0; }
+  .dot.soft{ background:var(--gold); }
+  .audience b{ font-size:14px; }
+  .audience p{ margin:2px 0 0; font-size:13px; color:var(--ink-soft); }
+  .audience p.en{ font-style:italic; font-size:12px; margin-top:3px; }
+
+  /* Deadline banner */
+  .deadline{
+    background:#F3EFE2; border:1px solid var(--gold-soft);
+    padding:16px 20px; text-align:center; margin-top:36px;
+  }
+  .deadline b{ color:var(--danger); }
+  .deadline .kr{ font-size:13.5px; color:#5B4A2A; margin:0 0 4px;}
+  .deadline .en{ font-size:11.5px; color:#8A7A55; font-style:italic; margin:0; }
+
+  /* Form */
+  form{ margin-top:22px; }
+  .field{ margin-bottom:20px; }
+  label{ display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:2px; }
+  label .en{ font-weight:400; font-size:11px; color:var(--ink-soft); font-style:italic; margin-left:6px; }
+  input[type="text"], input[type="email"], select, textarea{
+    width:100%; padding:12px 14px; font-size:14px; font-family:inherit;
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+    border-radius:2px; margin-top:6px;
+  }
+  input:focus, select:focus, textarea:focus{ outline:2px solid var(--navy); outline-offset:1px; border-color:var(--navy); }
+  textarea{ resize:vertical; min-height:70px; }
+
+  .radio-group{ display:flex; gap:10px; margin-top:8px; }
+  .radio-option{
+    flex:1; border:1px solid var(--line); padding:12px 10px; text-align:center;
+    cursor:pointer; border-radius:2px; font-size:13.5px; transition:all .15s;
+  }
+  .radio-option input{ display:none; }
+  .radio-option span.en{ display:block; font-size:10.5px; color:var(--ink-soft); font-style:italic; margin-top:2px; }
+  .radio-option.checked{ border-color:var(--navy); background:#EEF0FA; color:var(--navy); font-weight:700; }
+  .radio-option.checked.absent{ border-color:var(--ink-soft); background:#F1F1F1; color:var(--ink-soft); }
+
+  #otherRoleWrap{ display:none; margin-top:10px; }
+
+  .submit-btn{
+    width:100%; padding:15px; background:var(--navy); color:#fff; border:none;
+    font-size:14.5px; font-weight:600; letter-spacing:0.5px; cursor:pointer; margin-top:10px; border-radius:2px;
+    font-family:inherit;
+  }
+  .submit-btn:hover{ background:var(--navy-deep); }
+  .submit-btn:disabled{ background:#A9ABC0; cursor:not-allowed; }
+
+  #successMsg, #errorMsg{ display:none; text-align:center; padding:40px 20px; }
+  #successMsg .icon, #errorMsg .icon{ font-size:34px; margin-bottom:12px; }
+  #successMsg h2{ font-family:'Noto Serif KR',serif; color:var(--navy); font-size:18px; margin:0 0 8px;}
+  #successMsg p, #errorMsg p{ font-size:13.5px; color:var(--ink-soft); margin:2px 0; }
+
+  footer{ text-align:center; margin-top:50px; padding-top:22px; border-top:1px solid var(--line); }
+  footer p{ font-size:12px; color:var(--ink-soft); margin:2px 0; }
+  footer .org{ font-size:13px; color:var(--ink); font-weight:600; }
+
+  @media (max-width:480px){
+    header{ padding:44px 20px 38px; }
+    header h1{ font-size:20px; }
+    .summary{ padding:20px 18px; }
+    .radio-group{ flex-direction:row; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="eyebrow">HANYANG YK INTERCOLLEGE</p>
+    <h1>한양IDEA센터 서울·ERICA 자율전공학부<br>신입생의 학습경험 발표 공유</h1>
+    <p class="en">RSVP — Sharing Session on First-Year<br>Student Learning Experience (Seoul &amp; ERICA Campuses)</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="summary">
+    <div class="summary-row">
+      <div class="summary-label">일시<span class="en">Date</span></div>
+      <div class="summary-value">2026.09.09(수) 15:00–17:00 <span style="color:var(--ink-soft);">(예정)</span><span class="en">Wed, Sep 9, 2026, 15:00–17:00 (tentative)</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-label">장소<span class="en">Venue</span></div>
+      <div class="summary-value">신본관 6층 HEAT룸<span class="en">HEAT Room, 6F, New Main Bldg.</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-label">발표<span class="en">Presenter</span></div>
+      <div class="summary-value">함승환 센터장 (한양IDEA센터장)<span class="en">Director Seunghwan Ham, Hanyang IDEA Center</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-label">주제<span class="en">Topic</span></div>
+      <div class="summary-value">서울·ERICA캠퍼스 자율전공학부 신입생의 학습경험<span class="en">Learning Experience of First-Year Students, Seoul &amp; ERICA Campuses</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">참석 대상 안내 <span class="en">Who Should Attend</span></div>
+  <div class="audience">
+    <div class="dot"></div>
+    <div>
+      <b>1학년 Course Convenor 교수님</b>
+      <span class="en" style="display:block; font-size:11px; color:var(--ink-soft); font-style:italic; margin-top:1px;">Year 1 Course Convenors</span>
+      <p>수업이나 급한 일정이 없으시다면, 가급적 참석해 주시면 좋겠습니다.</p>
+      <p class="en">We'd love for you to join, unless a class or urgent matter comes up.</p>
+    </div>
+  </div>
+  <div class="audience">
+    <div class="dot"></div>
+    <div>
+      <b>2학년 융합특화전공 PD교수님</b>
+      <span class="en" style="display:block; font-size:11px; color:var(--ink-soft); font-style:italic; margin-top:1px;">Year 2 PD Professors (Interdisciplinary Specialized Major)</span>
+      <p>수업이나 급한 일정이 없으시다면, 가급적 참석해 주시면 좋겠습니다.</p>
+      <p class="en">We'd love for you to join, unless a class or urgent matter comes up.</p>
+    </div>
+  </div>
+  <div class="audience">
+    <div class="dot soft"></div>
+    <div>
+      <b>특임연구원 및 한양YK인터칼리지 소속 교수님</b>
+      <span class="en" style="display:block; font-size:11px; color:var(--ink-soft); font-style:italic; margin-top:1px;">Special Researchers &amp; Hanyang YK Intercollege Faculty</span>
+      <p>학생들에 대한 이해를 넓히고 싶으신 분이라면 누구든 관심 갖고 함께해 주시면 좋겠습니다.</p>
+      <p class="en">If you're curious to learn more about our students, we'd be glad to have you join.</p>
+    </div>
+  </div>
+
+  <p style="font-size:13px; line-height:1.8; color:var(--ink); margin:18px 0 0;">
+    결국 학생들을 가장 가까이에서 만나고 계신 분들이 교수님들이신 만큼, 이번 자리가 학생들을 조금 더 깊이 이해하는 시간이 되었으면 합니다. 부담 없이 편한 마음으로 함께해 주시면 감사하겠습니다.
+  </p>
+  <p style="font-size:11.5px; line-height:1.7; color:var(--ink-soft); font-style:italic; margin:6px 0 0;">
+    In the end, you are the ones who know our students best. We hope this session offers a moment to understand them a little more deeply, and we'd be grateful to have you join, however your schedule allows.
+  </p>
+
+  <div class="deadline">
+    <p class="kr">참석 규모를 미리 파악해두면 준비에 큰 도움이 될 것 같습니다. <b>2026년 9월 1일(화)</b>까지 알려주시면 감사하겠습니다.</p>
+    <p class="en">It would really help us plan if you could let us know by <b>Tuesday, September 1, 2026</b>.</p>
+  </div>
+
+  <form id="rsvpForm">
+    <div class="section-title" style="margin-top:34px;">참석 신청 <span class="en">RSVP Form</span></div>
+
+    <div class="field">
+      <label for="name">이름 <span class="en">Name</span></label>
+      <input type="text" id="name" name="name" required placeholder="예) 이희연 / Hueyoun Lee">
+    </div>
+
+    <div class="field">
+      <label for="email">이메일 주소 <span class="en">Email Address</span></label>
+      <input type="email" id="email" name="email" required placeholder="example@hanyang.ac.kr">
+    </div>
+
+    <div class="field">
+      <label for="role">담당역할 <span class="en">Role</span></label>
+      <select id="role" name="role" required>
+        <option value="" disabled selected>선택해 주세요 / Please select</option>
+        <option value="1학년 Course Convenor / Year 1 Course Convenor">1학년 Course Convenor / Year 1 Course Convenor</option>
+        <option value="융합특화전공 PD교수 / PD Professor (Interdisciplinary Specialized Major)">융합특화전공 PD교수 / PD Professor (Interdisciplinary Specialized Major)</option>
+        <option value="특임연구원 / Special Researcher">특임연구원 / Special Researcher</option>
+        <option value="한양YK인터칼리지 소속 교수 / Hanyang YK Intercollege Faculty">한양YK인터칼리지 소속 교수 / Hanyang YK Intercollege Faculty</option>
+        <option value="한양YK인터칼리지 수업 참여 교강사 / Instructor, Hanyang YK Intercollege Courses">한양YK인터칼리지 수업 참여 교강사 / Instructor, Hanyang YK Intercollege Courses</option>
+        <option value="기타">기타 (직접 작성) / Other (please specify)</option>
+      </select>
+      <div id="otherRoleWrap">
+        <input type="text" id="otherRole" name="otherRole" placeholder="담당역할을 직접 입력해 주세요 / Please specify your role">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>참석 여부 <span class="en">Attendance</span></label>
+      <div class="radio-group" id="attendanceGroup">
+        <label class="radio-option" data-value="참석">
+          <input type="radio" name="attendance" value="참석">
+          참석 <span class="en">Attending</span>
+        </label>
+        <label class="radio-option" data-value="불참">
+          <input type="radio" name="attendance" value="불참">
+          불참 <span class="en">Not Attending</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="note">전달하실 말씀 <span class="en">Additional Notes (optional)</span></label>
+      <textarea id="note" name="note" placeholder="선택 입력 / Optional"></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">참석 여부 제출하기 &nbsp;·&nbsp; Submit RSVP</button>
+  </form>
+
+  <div id="successMsg">
+    <div class="icon">✓</div>
+    <h2>신청이 접수되었습니다</h2>
+    <p>참석 여부가 정상적으로 제출되었습니다. 감사합니다.</p>
+    <p class="en" style="font-style:italic;">Your RSVP has been received. Thank you.</p>
+  </div>
+
+  <div id="errorMsg">
+    <div class="icon">!</div>
+    <h2 style="color:var(--danger); font-family:'Noto Serif KR',serif; font-size:18px; margin:0 0 8px;">제출 중 오류가 발생했습니다</h2>
+    <p>잠시 후 다시 시도해 주세요.</p>
+    <p class="en" style="font-style:italic;">Something went wrong. Please try again.</p>
+  </div>
+
+  <footer>
+    <p style="font-size:11.5px;">제출하신 내용은 자동으로 명단에 정리되어 담당자가 확인합니다.</p>
+    <p style="font-size:10.5px; font-style:italic;">Submitted information is automatically compiled for planning purposes.</p>
+  </footer>
+
+</div>
+
+<script>
+  // GAS(Google Apps Script) 웹앱 URL을 배포 후 아래에 붙여넣으세요.
+  const GAS_WEB_APP_URL = "https://script.google.com/a/macros/hanyang.ac.kr/s/AKfycby4qiWmBqoU6H8ASq6di5l4ig_OeY4B3twcfgOdE2Ldk7LXLUB83R9UHTbxUbwOgJ39/exec";
+
+  const roleSelect = document.getElementById('role');
+  const otherRoleWrap = document.getElementById('otherRoleWrap');
+  const otherRoleInput = document.getElementById('otherRole');
+  roleSelect.addEventListener('change', () => {
+    if (roleSelect.value === '기타') {
+      otherRoleWrap.style.display = 'block';
+      otherRoleInput.required = true;
+    } else {
+      otherRoleWrap.style.display = 'none';
+      otherRoleInput.required = false;
+      otherRoleInput.value = '';
+    }
+  });
+
+  const attendanceOptions = document.querySelectorAll('#attendanceGroup .radio-option');
+  attendanceOptions.forEach(opt => {
+    opt.addEventListener('click', () => {
+      attendanceOptions.forEach(o => o.classList.remove('checked', 'absent'));
+      opt.querySelector('input').checked = true;
+      opt.classList.add('checked');
+      if (opt.dataset.value === '불참') opt.classList.add('absent');
+    });
+  });
+
+  const form = document.getElementById('rsvpForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const attendanceChecked = form.querySelector('input[name="attendance"]:checked');
+    if (!attendanceChecked) {
+      alert('참석 여부를 선택해 주세요. / Please select your attendance status.');
+      return;
+    }
+
+    let role = roleSelect.value;
+    if (role === '기타') {
+      if (!otherRoleInput.value.trim()) {
+        alert('담당역할을 입력해 주세요. / Please specify your role.');
+        return;
+      }
+      role = '기타: ' + otherRoleInput.value.trim();
+    }
+
+    const data = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      role: role,
+      attendance: attendanceChecked.value,
+      note: document.getElementById('note').value.trim()
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '제출 중... / Submitting...';
+
+    fetch(GAS_WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    })
+      .then(() => {
+        form.style.display = 'none';
+        document.querySelector('.deadline').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      })
+      .catch(() => {
+        document.getElementById('errorMsg').style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = '참석 여부 제출하기 · Submit RSVP';
+      });
+  });
+</script>
+
+</body>
+</html>
